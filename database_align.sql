@@ -1,0 +1,90 @@
+USE `Palaggroup`;
+
+SET FOREIGN_KEY_CHECKS=0;
+
+DROP TABLE IF EXISTS `activity_logs`;
+DROP TABLE IF EXISTS `inventory_snapshots`;
+DROP TABLE IF EXISTS `machine_inventory_logs`;
+DROP TABLE IF EXISTS `available_machines`;
+DROP TABLE IF EXISTS `customer_profiles`;
+DROP TABLE IF EXISTS `client_accounts`;
+DROP TABLE IF EXISTS `machine_registry`;
+DROP TABLE IF EXISTS `machine_inventory`;
+DROP TABLE IF EXISTS `users`;
+DROP TABLE IF EXISTS `admin_accounts`;
+DROP TABLE IF EXISTS `Raw_Materials_Per_Machine`;
+DROP TABLE IF EXISTS `Total_Raw_Materials_Per_Machine`;
+DROP TABLE IF EXISTS `machines`;
+DROP TABLE IF EXISTS `archived_machines`;
+DROP TABLE IF EXISTS `customers`;
+DROP TABLE IF EXISTS `activity_records`;
+
+CREATE TABLE IF NOT EXISTS `admin_accounts` (
+  `ID` INT AUTO_INCREMENT PRIMARY KEY,
+  `Email` VARCHAR(255) NOT NULL UNIQUE,
+  `Password` VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `Raw_Materials_Per_Machine` (
+  `ID` INT AUTO_INCREMENT PRIMARY KEY,
+  `Raw_Material` VARCHAR(255) NOT NULL,
+  `Stock_Quantity` INT NOT NULL DEFAULT 0,
+  `Machine_Type` VARCHAR(255) NOT NULL,
+  `Cost_Per_Unit` DECIMAL(12,2) NOT NULL DEFAULT 0,
+  `Total_Value` DECIMAL(12,2) NOT NULL DEFAULT 0,
+  `Archived` TINYINT(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `Total_Raw_Materials_Per_Machine` (
+  `ID` INT AUTO_INCREMENT PRIMARY KEY,
+  `Machine` VARCHAR(255) NOT NULL,
+  `Total_Raw_Materials` INT NOT NULL DEFAULT 0,
+  `Total_Material_Value` DECIMAL(12,2) NOT NULL DEFAULT 0,
+  `Archived` TINYINT(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `machines` (
+  `ID` INT AUTO_INCREMENT PRIMARY KEY,
+  `Machine_Name` VARCHAR(255) NOT NULL,
+  `Total_Stock_Qty` INT NOT NULL DEFAULT 0,
+  `In_Production_Units` INT NOT NULL DEFAULT 0,
+  `Completed_Units` INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `archived_machines` (
+  `ID` INT NOT NULL PRIMARY KEY,
+  `Machine_Name` VARCHAR(255) NOT NULL,
+  `Total_Stock_Qty` INT NOT NULL DEFAULT 0,
+  `In_Production_Units` INT NOT NULL DEFAULT 0,
+  `Completed_Units` INT NOT NULL DEFAULT 0,
+  `Archived_At` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `customers` (
+  `ID` INT AUTO_INCREMENT PRIMARY KEY,
+  `Name` VARCHAR(255) NOT NULL,
+  `Location` VARCHAR(255) NOT NULL,
+  `Date` DATE DEFAULT NULL,
+  `Contact` VARCHAR(100) NOT NULL,
+  `Email` VARCHAR(255) NOT NULL,
+  `Unit_Purchased` VARCHAR(255) NOT NULL,
+  `Quantity` INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `activity_records` (
+  `ID` INT AUTO_INCREMENT PRIMARY KEY,
+  `User` VARCHAR(255) NOT NULL,
+  `Role` VARCHAR(100) NOT NULL,
+  `Module` VARCHAR(100) NOT NULL,
+  `Action` VARCHAR(200) NOT NULL,
+  `Details` TEXT,
+  `Timestamp` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `admin_accounts` (`Email`, `Password`) VALUES
+('admin@palaggroup.com', MD5('admin123'))
+ON DUPLICATE KEY UPDATE `Password` = VALUES(`Password`);
+
+SET FOREIGN_KEY_CHECKS=1;
+
+SELECT 'Alignment script applied' AS message;

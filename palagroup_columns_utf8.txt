@@ -1,0 +1,126 @@
+﻿TABLE_NAME	COLUMN_NAME	COLUMN_TYPE	IS_NULLABLE	COLUMN_DEFAULT	COLUMN_KEY
+activity_logs	id	int(11)	NO	NULL	PRI
+activity_logs	user	varchar(255)	YES	NULL	
+activity_logs	role	varchar(100)	YES	NULL	
+activity_logs	module	varchar(255)	YES	NULL	
+activity_logs	action	varchar(255)	YES	NULL	
+activity_logs	details	text	YES	NULL	
+activity_logs	timestamp	datetime	YES	current_timestamp()	
+activity_records	id	int(11)	NO	NULL	PRI
+activity_records	user_id	int(11)	NO	NULL	MUL
+activity_records	action	varchar(255)	NO	NULL	MUL
+activity_records	entity_type	varchar(100)	YES	NULL	
+activity_records	entity_id	int(11)	YES	NULL	
+activity_records	description	text	YES	NULL	
+activity_records	ip_address	varchar(45)	YES	NULL	
+activity_records	user_agent	text	YES	NULL	
+activity_records	status	enum('success','failed')	YES	'success'	
+activity_records	created_at	timestamp	NO	current_timestamp()	MUL
+available_machines	id	int(11)	NO	NULL	PRI
+available_machines	machine_name	varchar(255)	NO	NULL	UNI
+available_machines	archived	tinyint(1)	YES	0	
+client_accounts	id	int(11)	NO	NULL	PRI
+client_accounts	name	varchar(255)	NO	NULL	
+client_accounts	email	varchar(255)	YES	NULL	
+client_accounts	phone	varchar(50)	YES	NULL	
+client_accounts	password	varchar(255)	YES	NULL	
+client_accounts	archived	tinyint(1)	YES	0	
+client_accounts	created_at	timestamp	NO	current_timestamp()	
+client_accounts	updated_at	timestamp	NO	current_timestamp()	
+client_accounts	username	varchar(255)	YES	NULL	
+client_accounts	role	varchar(50)	YES	NULL	
+customers	id	int(11)	NO	NULL	PRI
+customers	customer_name	varchar(255)	NO	NULL	MUL
+customers	email	varchar(255)	YES	NULL	MUL
+customers	phone	varchar(20)	YES	NULL	
+customers	address	text	YES	NULL	
+customers	city	varchar(100)	YES	NULL	
+customers	country	varchar(100)	YES	NULL	
+customers	status	enum('active','inactive')	YES	'active'	
+customers	created_at	timestamp	NO	current_timestamp()	
+customers	updated_at	timestamp	NO	current_timestamp()	
+customer_profiles	client_id	int(11)	NO	NULL	PRI
+customer_profiles	contact	varchar(255)	YES	''	
+customer_profiles	email	varchar(255)	YES	''	
+customer_profiles	unit_purchased	varchar(255)	YES	''	
+customer_profiles	location	varchar(255)	YES	''	
+customer_profiles	date	date	YES	NULL	
+customer_profiles	quantity	int(11)	YES	0	
+customer_profiles	archived	tinyint(1)	YES	0	
+customer_profiles	deleted	tinyint(1)	YES	0	
+inventory	id	int(11)	NO	NULL	PRI
+inventory	machine_id	int(11)	NO	NULL	MUL
+inventory	part_name	varchar(255)	NO	NULL	
+inventory	part_code	varchar(100)	YES	NULL	MUL
+inventory	quantity_available	int(11)	YES	0	
+inventory	quantity_minimum	int(11)	YES	5	
+inventory	unit_price	decimal(10,2)	YES	NULL	
+inventory	supplier	varchar(255)	YES	NULL	
+inventory	last_restock_date	date	YES	NULL	
+inventory	status	enum('in_stock','low_stock','out_of_stock')	YES	'in_stock'	
+inventory	created_at	timestamp	NO	current_timestamp()	
+inventory	updated_at	timestamp	NO	current_timestamp()	
+inventory_snapshots	id	int(11)	NO	NULL	PRI
+inventory_snapshots	snapshot_group	varchar(64)	YES	NULL	
+inventory_snapshots	raw_material	varchar(255)	YES	NULL	
+inventory_snapshots	quantity	decimal(12,3)	YES	0.000	
+inventory_snapshots	unit	varchar(50)	YES	''	
+inventory_snapshots	machine_type	varchar(255)	YES	''	
+inventory_snapshots	used_for	varchar(255)	YES	''	
+inventory_snapshots	cost	decimal(12,2)	YES	0.00	
+machines	id	int(11)	NO	NULL	PRI
+machines	machine_name	varchar(255)	NO	NULL	
+machines	machine_code	varchar(100)	NO	NULL	UNI
+machines	category	varchar(100)	YES	NULL	
+machines	description	text	YES	NULL	
+machines	purchase_date	date	YES	NULL	
+machines	warranty_expiry	date	YES	NULL	
+machines	status	enum('operational','maintenance','inactive')	YES	'operational'	MUL
+machines	location	varchar(255)	YES	NULL	
+machines	created_at	timestamp	NO	current_timestamp()	
+machines	updated_at	timestamp	NO	current_timestamp()	
+machine_inventory	id	int(11)	NO	NULL	PRI
+machine_inventory	raw_material	varchar(255)	NO	NULL	
+machine_inventory	quantity	decimal(12,3)	YES	0.000	
+machine_inventory	unit	varchar(50)	YES	''	
+machine_inventory	machine_type	varchar(255)	YES	''	
+machine_inventory	used_for	varchar(255)	YES	''	
+machine_inventory	cost	decimal(12,2)	YES	0.00	
+machine_inventory	archived	tinyint(1)	YES	0	
+machine_inventory_logs	id	int(11)	NO	NULL	PRI
+machine_inventory_logs	raw_material	varchar(255)	NO	NULL	
+machine_inventory_logs	action	varchar(50)	NO	NULL	
+machine_inventory_logs	performed_by	varchar(255)	YES	NULL	
+machine_inventory_logs	notes	text	YES	NULL	
+machine_inventory_logs	timestamp	datetime	YES	current_timestamp()	
+machine_registry	id	int(11)	NO	NULL	PRI
+machine_registry	machine_name	varchar(255)	NO	NULL	
+machine_registry	machine_type	varchar(255)	YES	''	
+machine_registry	status	varchar(100)	YES	'Operational'	
+machine_registry	last_maintenance	datetime	YES	NULL	
+machine_registry	stock_quantity	int(11)	YES	0	
+machine_registry	in_production_units	int(11)	YES	0	
+machine_registry	completed_units	int(11)	YES	0	
+machine_registry	archived	tinyint(1)	YES	0	
+orders	id	int(11)	NO	NULL	PRI
+orders	customer_id	int(11)	NO	NULL	MUL
+orders	machine_id	int(11)	YES	NULL	MUL
+orders	order_number	varchar(100)	NO	NULL	UNI
+orders	order_date	date	NO	NULL	
+orders	delivery_date	date	YES	NULL	
+orders	quantity	int(11)	NO	1	
+orders	unit_price	decimal(10,2)	YES	NULL	
+orders	total_amount	decimal(12,2)	YES	NULL	
+orders	status	enum('pending','confirmed','shipped','delivered','cancelled')	YES	'pending'	MUL
+orders	notes	text	YES	NULL	
+orders	created_at	timestamp	NO	current_timestamp()	
+orders	updated_at	timestamp	NO	current_timestamp()	
+users	id	int(11)	NO	NULL	PRI
+users	username	varchar(255)	NO	NULL	UNI
+users	email	varchar(255)	NO	NULL	UNI
+users	password	varchar(255)	NO	NULL	
+users	full_name	varchar(255)	YES	NULL	
+users	role	enum('admin','staff','manager')	YES	'staff'	
+users	status	enum('active','inactive')	YES	'active'	
+users	created_at	timestamp	NO	current_timestamp()	
+users	updated_at	timestamp	NO	current_timestamp()	
